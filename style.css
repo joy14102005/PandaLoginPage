@@ -1,0 +1,198 @@
+/* General layout */
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #f7c948, #ffda7b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+/* Panda */
+.panda {
+  position: relative;
+  width: 200px;
+  height: 180px;
+  margin: 0 auto 20px;
+}
+
+/* Ears */
+.ears {
+  position: absolute;
+  top: -25px;
+  left: 25px;
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%;
+  animation: earWiggle 3s infinite ease-in-out;
+}
+.ears::after {
+  content: "";
+  position: absolute;
+  right: -110px;
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%;
+  animation: earWiggle 3s infinite ease-in-out;
+}
+
+/* Face */
+.face {
+  width: 200px;
+  height: 150px;
+  background: #fff;
+  border-radius: 50% / 40%;
+  position: relative;
+  margin: 0 auto;
+  border: 5px solid #000;
+  overflow: hidden;
+}
+
+/* Eyes */
+.eyes {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  width: 25px;
+  height: 25px;
+  background: #000;
+  border-radius: 50%;
+  animation: blink 4s infinite;
+}
+.eyes::after {
+  content: "";
+  position: absolute;
+  left: 80px;
+  width: 25px;
+  height: 25px;
+  background: #000;
+  border-radius: 50%;
+  animation: blink 4s infinite;
+}
+
+/* Nose */
+.nose {
+  position: absolute;
+  top: 85px;
+  left: 90px;
+  width: 20px;
+  height: 15px;
+  background: #000;
+  border-radius: 50%;
+}
+
+/* Mouth */
+.mouth {
+  position: absolute;
+  top: 105px;
+  left: 80px;
+  width: 40px;
+  height: 20px;
+  border-bottom: 3px solid #000;
+  border-radius: 0 0 40px 40px;
+}
+
+/* Hands */
+.hand {
+  position: absolute;
+  top: 120px;
+  width: 60px;
+  height: 80px;
+  background: #000;
+  border-radius: 40px 40px 20px 20px;
+  transition: all 0.4s ease;
+}
+.hand::after {
+  content: "";
+  display: block;
+  width: 25px;
+  height: 25px;
+  background: #fff;
+  border-radius: 50%;
+  margin: 5px auto;
+}
+
+.left-hand {
+  left: -30px;
+}
+
+.right-hand {
+  right: -30px;
+}
+
+/* Hands cover eyes */
+.cover-eyes .left-hand {
+  top: 40px;
+  left: 30px;
+  transform: rotate(-20deg);
+  animation: shyBounce 0.6s infinite alternate;
+}
+
+.cover-eyes .right-hand {
+  top: 40px;
+  right: 30px;
+  transform: rotate(20deg);
+  animation: shyBounce 0.6s infinite alternate;
+}
+
+/* Form */
+form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+form label {
+  display: block;
+  text-align: left;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+form input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: none;
+  border-bottom: 2px solid #000;
+  outline: none;
+  font-size: 14px;
+}
+
+form button {
+  background: #f7c948;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+form button:hover {
+  background: #f4b400;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes earWiggle {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes shyBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-5px) scale(1.05); }
+}
